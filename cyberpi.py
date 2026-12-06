@@ -13,6 +13,8 @@
 02.11.26 - добавлены все методы и объекты расширения Display+.
 14.11.26 - недостающие сигнатуры Function Extension: спрайты, doodle, Mesh LAN.
 14.11.26 - уточнены имена аргументов и типы Display+ по странице API.
+06.12.26 - подробные подсказки Wi-Fi и всех видов broadcast.
+07.12.26 - расшифрованы варианты и коды cloud.weather.
 """
 
 from __future__ import annotations
@@ -288,9 +290,101 @@ class _Audio:
     def play_music(note: int, beat: float, type: str = "piano") -> None:
         """Сыграть ноту и дождаться конца.
 
-        note: 0–132. beat: длительность в долях, больше 0.
+        note: 0–132.  	
+        
+        beat: длительность в долях, больше 0.
 
         type: инструмент, по умолчанию ``piano``.
+        
+        Values and corresponding notes
+        
+        Value	Note    Value	Note    Value	Note
+        
+        0 	    C-1	    43 	    G2	    86 	    D6
+        
+        1       C#-1	44 	    G#2	    87 	    D#6
+        
+        2       D-1	    45      A2	    88 	    E6
+        
+        3       D#-1    46      A#2	    89 	    F6
+        
+        4       E-1	    47      B2	    90 	    F#6
+        
+        5       F-1	    48      C3	    91 	    G6
+        
+        6       F#-1    49      C#3	    92 	    G#6
+        
+        7       G-1	    50      D3	    93 	    A6
+        
+        8       G#-1    51      D#3	    94 	    A#6
+        
+        9       A-1	    52      E3	    95 	    B6
+        
+        10      A#-1    53      F3	    96 	    C7
+        
+        11      B-1	    54      F#3	    97 	    C#7
+        
+        12      C0	    55      G3	    98 	    D7
+        
+        13      C#0	    56      G#3	    99 	    D#7
+        
+        14      D0	    57      A3	    100 	E7
+        
+        15      D#0	    58      A#3	    101 	F7
+        
+        16      E0	    59      B3	    102 	F#7
+        
+        17      F0	    60      C4	    103 	G7
+        
+        18      F#0	    61      C#4	    104 	G#7
+        
+        19      G0	    62      D4	    105 	A7
+        
+        20      G#0	    63      D#4	    106 	A#7
+        
+        21      A0	    64      E4	    107 	B7
+        
+        22      A#0	    65      F4	    108 	C8
+        
+        23      B0	    66      F#4	    109 	C#8
+        
+        24      C1	    67      G4	    110 	D8
+        
+        25      C#1	    68      G#4	    111 	D#8
+        
+        26      D1	    69      A4	    112 	E8
+        
+        27      D#1	    70      A#4	    113 	F8
+        
+        28      E1	    71      B4	    114 	F#8
+        
+        29      F1	    72      C5	    115 	G8
+        
+        30      F#1	    73      C#5	    116 	G#8
+        
+        31      G1	    74      D5	    117 	A8
+        
+        32      G#1	    75      D#5	    118 	A#8
+        
+        33      A1	    76      E5	    119 	B8
+        
+        34      A#1	    77      F5	    120 	C9
+        
+        35      B1	    78      F#5	    121 	C#9
+        
+        36      C2	    79      G5	    122 	D9
+        
+        37      C#2	    80      G#5	    123 	D#9
+        
+        38      D2	    81      A5	    124 	E9
+        
+        39      D#2	    82      A#5	    125 	F9
+        
+        40      E2	    83      B5	    126 	F#9
+        
+        41      F2	    84      C6	    127 	G9
+        
+        42      F#2	    85      C#6
         """
 
     @staticmethod
@@ -445,11 +539,11 @@ class _Display:
 
         size: 12, 16, 24 или 32.
 
-        x: координата 0–128 или позиция ``center``, ``top_mid``, ``top_left``,
+        x: координата 0–128(127) или позиция ``center``, ``top_mid``, ``top_left``,
         ``top_right``, ``mid_left``, ``mid_right``, ``bottom_mid``,
         ``bottom_left``, ``bottom_right``.
 
-        y: координата 0–128, если x задан числом.
+        y: координата 0–128(127), если x задан числом.
 
         index: номер надписи от 0 до 7. Максимум 8 надписей.
         """
@@ -929,7 +1023,7 @@ class _Chart:
     @staticmethod
     def add(data: float) -> None:
         """Добавляет фрагмент данных и отображает гистограмму.
-        С помощью API cyberpi.display.set_brush_(color) можно задать цвет столбца и,
+        С помощью API cyberpi.display.set_brush можно задать цвет столбца и,
         таким образом, построить гистограмму с разноцветными столбцами для представления
         различных наборов данных. Ширина столбца зависит от их количества.
 
@@ -952,7 +1046,7 @@ class _LineChart(_Chart):
     @staticmethod
     def add(data: float) -> None:
         """Добавляет фрагмент данных и отображает линейный график.
-        С помощью API cyberpi.display.set_brush_(color) можно задать цвет линии и,
+        С помощью API cyberpi.display.set_brush можно задать цвет линии и,
         таким образом, отображать линейные графики разных цветов для представления
         различных наборов данных.
 
@@ -1021,37 +1115,227 @@ class _Timer:
 
 
 class _Wifi:
+    """Подключение к роутеру.
+
+    Соседние платы переговариваются через ``wifi_broadcast`` и без
+    этой сети: пока никто не вызвал ``connect``, все остаются
+    на одном канале. ``connect`` нужен для интернета, облака
+    и для эфира, который должен идти через роутер.
+    """
+
     @staticmethod
     def connect(ssid: str, password: str) -> None:
-        """Начать подключение к Wi-Fi. Завершение проверяйте через is_connect()."""
+        """Начать подключение к Wi-Fi и сразу вернуться.
+
+        Связь к этому моменту ещё не готова. Её ждут циклом:
+
+            cyberpi.wifi.connect("имя_сети", "пароль")
+            while not cyberpi.wifi.is_connect():
+                pass
+
+        ssid: имя сети. Регистр букв важен, пробелы тоже часть имени.
+
+        password: пароль этой сети. Тоже строка, регистр важен.
+
+        Антенна платы принимает диапазон 2,4–2,5 ГГц. Сеть только
+        на 5 ГГц плата не видит, и ``is_connect()`` остаётся False.
+        Имя и пароль на всех платах, которым нужна одна сеть, одинаковые.
+        """
 
     @staticmethod
     def is_connect() -> bool:
-        """Wi-Fi уже подключён."""
+        """Роутер уже ответил и плата в сети.
+
+        Сразу после ``connect`` здесь False: плата ещё ищет сеть.
+        Это не ошибка. Спрашивайте в цикле, пока не станет True.
+
+        Если False держится долго, проверьте имя, пароль и что
+        сеть работает на 2,4 ГГц.
+        """
         return False
 
 
-class _MessageBus:
+class _WifiBroadcast:
+    """Сообщения между платами CyberPi.
+
+    У отправителя и получателя одна и та же строка ``message``.
+    Это имя канала, а не текст. Текст передаётся вторым аргументом.
+
+    Без роутера платы слышат друг друга сами, ``wifi.connect``
+    не нужен. После ``connect`` канал берётся у роутера и уже
+    не совпадает с каналом платы, которая к роутеру не подключена.
+    Поэтому либо все участники без роутера, либо все в одной сети.
+    """
+
     @staticmethod
     def set(message: str, val: str) -> None:
-        """Отправить сообщение message со значением val."""
+        """Отправить строку val другим платам под именем message.
+
+        message: имя сообщения. На всех платах одна и та же строка,
+        например ``"start"``. По этому имени получатель узнает,
+        какое сообщение читать.
+
+        val: сам текст, тоже строка. Число сначала переводят:
+        ``str(n)``. На приёме число возвращают через ``int``.
+
+            cyberpi.wifi_broadcast.set("start", "1")
+
+        Вызов уходит один раз и не ждёт ответа. Другая плата
+        увидит его, только если в этот момент сама часто вызывает
+        ``get`` или подписана на ``event.wifi_broadcast``.
+
+        ``cyberpi.broadcast`` этим вызовом не заменяется: тот
+        остаётся внутри одной платы. Спрайты mBlock по USB слушает
+        ``upload_broadcast``, интернет — ``cloud_broadcast``.
+        """
 
     @staticmethod
     def get(message: str) -> str:
-        """Последнее значение сообщения message."""
+        """Последняя строка, принятая под именем message.
+
+        Функция не ждёт новую строку. Пока отправитель молчит,
+        она снова и снова отдаёт уже принятую. Запоминайте
+        прошлый ответ и действуйте только когда строка изменилась,
+        иначе одна команда выполнится много раз.
+        До первого сообщения результат — пустая строка.
+
+            text = cyberpi.wifi_broadcast.get("start")
+
+        message: то же имя, что в ``set`` у отправителя.
+
+        Если между опросами стоит долгий ``time.sleep`` или другой
+        вызов, который надолго занимает программу, сообщение,
+        пришедшее в эту паузу, можно пропустить. Спрашивайте ``get``
+        часто. Очереди из нескольких непрочитанных строк нет:
+        хранится только последняя принятая.
+        """
+        return ""
+
+
+class _UploadBroadcast:
+    """Сообщения между платой и спрайтами mBlock 5.
+
+    Плата связана с компьютером по Bluetooth или USB.
+    Имя ``message`` на плате и в спрайте одно и то же.
+    Другие роботы этот канал не слышат.
+    """
+
+    @staticmethod
+    def set(message: str, val: str) -> None:
+        """Отправить спрайту mBlock строку val под именем message.
+
+        message: имя, одинаковое в программе платы и в спрайте.
+
+        val: передаваемая строка. Число сначала переводят через ``str``.
+
+        Связь с mBlock 5 уже должна быть установлена, по Bluetooth
+        или по USB. Так спрайт на сцене и робот реагируют сразу.
+        """
+
+    @staticmethod
+    def get(message: str) -> str:
+        """Последняя строка, которую спрайт прислал под именем message.
+
+        Не ждёт. Пока новой строки нет, возвращает прежнюю.
+        До первого сообщения — пустая строка. Сравнивайте
+        с прошлым значением, чтобы не выполнять команду повторно.
+
+        Долгий ``time.sleep`` между опросами может пропустить
+        сообщение: хранится только последняя принятая строка.
+        """
+        return ""
+
+
+class _CloudBroadcast:
+    """Сообщения через интернет, аккаунт mBlock.
+
+    Сначала ``wifi.connect`` и ожидание ``wifi.is_connect()``,
+    затем ``cloud.setkey(key)``. Ключ один и тот же у всех
+    участников. Сообщение получают платы и спрайты, которые
+    сейчас онлайн под этим аккаунтом.
+    """
+
+    @staticmethod
+    def set(message: str, val: str) -> None:
+        """Отправить строку val в облако под именем message.
+
+        message: имя, одинаковое у всех участников.
+
+        val: передаваемая строка.
+
+        Без подключённого Wi-Fi и без ``cloud.setkey`` сообщение
+        никуда не уходит. Роботы при этом могут быть в разных сетях:
+        доставка идёт через сервер Makeblock, не напрямую по классу.
+        """
+
+    @staticmethod
+    def get(message: str) -> str:
+        """Последняя строка облачного сообщения message.
+
+        Не ждёт. Повторяет уже принятую строку, пока не придёт новая.
+        До первого сообщения — пустая строка. Сравнивайте с прошлой,
+        чтобы команда не срабатывала на каждом проходе цикла.
+
+        Нужны уже выполненное подключение Wi-Fi и ``cloud.setkey``.
+        Долгая пауза между опросами может пропустить сообщение:
+        хранится только последняя принятая строка.
+        """
         return ""
 
 
 class _Cloud:
     @staticmethod
     def setkey(key: str) -> None:
-        """Ключ облака mBlock. Нужен уже подключённый Wi-Fi."""
+        """Ключ облака mBlock. Нужен уже подключённый Wi-Fi.
+
+        Без этого ключа не работают погода, речь, перевод
+        и ``cloud_broadcast``. Ключ берут в аккаунте mBlock 5.
+        На всех платах, которые обмениваются облачными сообщениями,
+        ключ одного и того же аккаунта.
+        """
 
     @staticmethod
     def weather(option: WeatherOption, woe_id: str) -> str:
-        """Погода города woe_id.
+        """Погода города. Всегда строка. Нужны Wi-Fi и ``cloud.setkey``.
 
-        option: ``max_temp``, ``min_temp``, ``weather``, ``humidity``.
+        option — что именно спросить:
+
+        ``max_temp`` — самая высокая температура, строка с числом.
+
+        ``min_temp`` — самая низкая температура, строка с числом.
+
+        ``humidity`` — влажность, строка с числом.
+
+        ``weather`` — код явления от ``"0"`` до ``"47"``.
+        Градусы приходят только из ``max_temp`` и ``min_temp``.
+        Слово ``sunny`` этот вызов не возвращает: ясный день — это ``"32"``.
+        Сравнивайте со строкой, не с числом: ``text == "32"``.
+
+        woe_id: код города. Его видно в блоке погоды mBlock
+        или в адресе страницы этого города на Yahoo Weather.
+
+        Коды ``weather``:
+
+        ``0`` tornado, ``1`` tropical storm, ``2`` hurricane,
+        ``3`` severe thunderstorms, ``4`` thunderstorms,
+        ``5`` mixed rain and snow, ``6`` mixed rain and sleet,
+        ``7`` mixed snow and sleet, ``8`` freezing drizzle,
+        ``9`` drizzle, ``10`` freezing rain, ``11`` showers,
+        ``12`` rain, ``13`` snow flurries, ``14`` light snow showers,
+        ``15`` blowing snow, ``16`` snow, ``17`` hail, ``18`` sleet,
+        ``19`` dust, ``20`` foggy, ``21`` haze, ``22`` smoky,
+        ``23`` blustery, ``24`` windy, ``25`` cold, ``26`` cloudy,
+        ``27`` mostly cloudy (night), ``28`` mostly cloudy (day),
+        ``29`` partly cloudy (night), ``30`` partly cloudy (day),
+        ``31`` clear (night), ``32`` sunny, ``33`` fair (night),
+        ``34`` fair (day), ``35`` mixed rain and hail, ``36`` hot,
+        ``37`` isolated thunderstorms, ``38`` scattered thunderstorms,
+        ``39`` scattered showers (day), ``40`` heavy rain,
+        ``41`` scattered snow showers (day), ``42`` heavy snow,
+        ``43`` blizzard, ``44`` not available,
+        ``45`` scattered showers (night),
+        ``46`` scattered snow showers (night),
+        ``47`` scattered thundershowers.
         """
         return ""
 
@@ -1230,7 +1514,20 @@ class _Event:
 
     @staticmethod
     def receive(message: str) -> Callable[[F], F]:
-        """Пришло обычное сообщение broadcast."""
+        """На этой плате вызвали ``cyberpi.broadcast(message)``.
+
+        Сценарий запускается один раз на каждое такое сообщение.
+        События работают только в режиме Upload.
+
+            @cyberpi.event.receive("hello")
+            def on_hello():
+                cyberpi.led.on("blue")
+
+        message: то же имя, что передали в ``broadcast``.
+
+        Сообщения других роботов сюда не попадают. Их слушает
+        ``event.wifi_broadcast``.
+        """
 
         def decorate(callback: F) -> F:
             return callback
@@ -1243,6 +1540,7 @@ class _Event:
 
         В примере оформления событий на странице API написано ``received``.
         В списке функций и в сгенерированном коде — ``receive``.
+        Оба написания оставлены, чтобы подсказка находилась в редакторе.
         """
 
         def decorate(callback: F) -> F:
@@ -1252,7 +1550,16 @@ class _Event:
 
     @staticmethod
     def upload_broadcast(message: str) -> Callable[[F], F]:
-        """Пришло сообщение upload-режима."""
+        """Спрайт mBlock прислал upload-сообщение с именем message.
+
+        Плата в этот момент связана с mBlock 5 по Bluetooth или USB.
+        События работают только в режиме Upload.
+
+        message: имя, которое спрайт отправил.
+
+        Текст сообщения читают внутри сценария:
+        ``upload_broadcast.get(message)``.
+        """
 
         def decorate(callback: F) -> F:
             return callback
@@ -1261,7 +1568,15 @@ class _Event:
 
     @staticmethod
     def cloud_broadcast(message: str) -> Callable[[F], F]:
-        """Пришло облачное сообщение."""
+        """Из облака пришло сообщение с именем message.
+
+        До этого нужны Wi-Fi и ``cloud.setkey`` с тем же аккаунтом,
+        с которого сообщение отправили. События работают только
+        в режиме Upload.
+
+        Текст читают внутри сценария:
+        ``cloud_broadcast.get(message)``.
+        """
 
         def decorate(callback: F) -> F:
             return callback
@@ -1270,7 +1585,22 @@ class _Event:
 
     @staticmethod
     def wifi_broadcast(message: str) -> Callable[[F], F]:
-        """Пришло сообщение по локальной сети."""
+        """Другая плата отправила ``wifi_broadcast`` с именем message.
+
+        Сценарий запускается в момент прихода. Текст внутри него
+        читают отдельно:
+
+            @cyberpi.event.wifi_broadcast("start")
+            def on_start():
+                text = cyberpi.wifi_broadcast.get("start")
+
+        События работают только в режиме Upload. Имя message
+        у всех плат одинаковое. Канал тоже один: либо все платы
+        без роутера, либо все подключены к одной сети Wi-Fi.
+
+        ``event.receive`` это сообщение не видит: он слушает
+        только ``cyberpi.broadcast`` внутри одной платы.
+        """
 
         def decorate(callback: F) -> F:
             return callback
@@ -1345,9 +1675,9 @@ table = _Table()
 controller = _Controller()
 timer = _Timer()
 wifi = _Wifi()
-wifi_broadcast = _MessageBus()
-upload_broadcast = _MessageBus()
-cloud_broadcast = _MessageBus()
+wifi_broadcast = _WifiBroadcast()
+upload_broadcast = _UploadBroadcast()
+cloud_broadcast = _CloudBroadcast()
 cloud = _Cloud()
 event = _Event()
 mesh = _Mesh()
@@ -1543,7 +1873,24 @@ def reset_rotation(axis: AxisAll = "all") -> None:
 
 
 def broadcast(message: str) -> None:
-    """Отправить сообщение другим потокам на плате."""
+    """Сообщить другим сценариям этой платы имя message.
+
+    Их запускает ``@cyberpi.event.receive(message)`` или
+    ``@cyberpi.event.received(message)``. В режиме Live то же имя
+    могут получить спрайты mBlock на компьютере, к которому
+    подключена плата.
+
+    message: имя, строка, например ``"hello"``. Второго аргумента
+    нет, текст этот вызов не перевозит. Если вместе с именем нужен
+    текст, его заранее кладут в общую переменную программы.
+    Сценарий-получатель читает ту же переменную.
+
+        cyberpi.broadcast("hello")
+
+    Другие роботы этот вызов не слышат. Им отправляют
+    ``wifi_broadcast.set(message, val)``. Спрайту mBlock —
+    ``upload_broadcast``, через интернет — ``cloud_broadcast``.
+    """
 
 
 def stop_all() -> None:
