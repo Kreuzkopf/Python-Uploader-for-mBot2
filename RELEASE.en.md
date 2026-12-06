@@ -14,25 +14,6 @@ Pre-release **0.1.6**. Upload Python programs and mBlock projects to **mBot2 / C
 
 ---
 
-## What's new in 0.1.5
-
-- **Update** button under the robot picture: official CyberPi USB image **44.01.016** from mBlock plugin 1.1.46 (esptool, same as mLink). The button appears only when the board firmware is older than 016.
-- Boards already on 016 or newer are not flashed. Bluetooth cannot be used for firmware update.
-- You can choose not only `.py` but also an **mBlock** project (`.mblock`): the Python icon browses `.py`, the mBlock panda icon browses `.mblock`, **Browse** shows all supported extensions.
-
----
-
-## What's new in 0.1.4
-
-- The robot list no longer jumps: **USB stays at the top**, Bluetooth keeps the order in which robots were found.
-- Bluetooth rows show **signal strength** (bars and RSSI). The signal updates in place without reshuffling the list.
-- Shorter port labels, for example:
-  - `USB  COM6  44.01.011`
-  - `BLE  Makeblock_LE C3F1  ▂▄▆█ -52`
-- The connected robot is marked with `●`. A non-robot COM port is shown as `COM5  ·  other`.
-
----
-
 ## Assets in this release
 
 | File | Purpose |
