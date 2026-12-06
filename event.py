@@ -173,7 +173,19 @@ def smaller_than(
 
 
 def receive(message: str) -> Callable[[F], F]:
-    """Пришло сообщение ``broadcast``: ``@event.receive("hello")``."""
+    """На этой плате вызвали ``cyberpi.broadcast(message)``.
+
+    Сценарий запускается один раз на каждое такое сообщение.
+
+        @event.receive("hello")
+        def on_hello():
+            cyberpi.led.on("blue")
+
+    message: то же имя, что передали в ``broadcast``.
+
+    Сообщения других роботов сюда не попадают. Их слушает
+    ``event.wifi_broadcast``.
+    """
     return _keep
 
 
@@ -182,23 +194,43 @@ def received(message: str) -> Callable[[F], F]:
 
     На официальной странице в примере написано ``received``.
     В списке функций и в коде mBlock имя — ``receive``.
-    Это написание добавлено для подсказок редактора.
+    Оба написания оставлены, чтобы подсказка находилась в редакторе.
     """
     return _keep
 
 
 def upload_broadcast(message: str) -> Callable[[F], F]:
-    """Пришло сообщение режима Upload."""
+    """Спрайт mBlock прислал upload-сообщение с именем message.
+
+    Плата связана с mBlock 5 по Bluetooth или USB.
+    Текст читают через ``cyberpi.upload_broadcast.get(message)``.
+    """
     return _keep
 
 
 def cloud_broadcast(message: str) -> Callable[[F], F]:
-    """Пришло облачное сообщение."""
+    """Из облака пришло сообщение с именем message.
+
+    До этого нужны Wi-Fi и ``cyberpi.cloud.setkey`` с тем же
+    аккаунтом, с которого сообщение отправили.
+    Текст читают через ``cyberpi.cloud_broadcast.get(message)``.
+    """
     return _keep
 
 
 def wifi_broadcast(message: str) -> Callable[[F], F]:
-    """Пришло сообщение по локальной сети."""
+    """Другая плата отправила ``wifi_broadcast`` с именем message.
+
+    Сценарий запускается в момент прихода. Текст читают отдельно:
+
+        @event.wifi_broadcast("start")
+        def on_start():
+            text = cyberpi.wifi_broadcast.get("start")
+
+    Имя message у всех плат одинаковое. Канал тоже один: либо все
+    платы без роутера, либо все подключены к одной сети Wi-Fi.
+    ``event.receive`` это сообщение не видит.
+    """
     return _keep
 
 
