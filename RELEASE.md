@@ -14,25 +14,6 @@
 
 ---
 
-## Что нового в 0.1.5
-
-- Кнопка **Обновить** под картинкой робота: USB-образ CyberPi **44.01.016** из официального плагина mBlock 1.1.46 (esptool, как mLink). Кнопка видна только если на плате прошивка старше 016.
-- Платы с 016 и новее не прошиваются. Bluetooth для прошивки не используется.
-- Можно выбрать не только `.py`, но и проект **mBlock** (`.mblock`): иконка Python открывает обзор `.py`, иконка с пандой mBlock — `.mblock`, **Обзор** — все подходящие расширения.
-
----
-
-## Что нового в 0.1.4
-
-- Список роботов больше не прыгает: **USB всегда сверху**, Bluetooth сохраняет порядок, в котором роботы были найдены.
-- У Bluetooth показывается **уровень сигнала** (полоски и RSSI). Сигнал обновляется в той же строке, без перестановки списка.
-- Короткие подписи портов, например:
-  - `USB  COM6  44.01.011`
-  - `BLE  Makeblock_LE C3F1  ▂▄▆█ -52`
-- Подключённый робот помечен `●`. Чужой COM отображается коротко: `COM5  ·  другой`.
-
----
-
 ## Файлы в этом релизе
 
 | Файл | Назначение |
@@ -116,25 +97,6 @@ Pre-release **0.1.6**. Upload Python programs and mBlock projects to **mBot2 / C
 - The **Update** button uses the same style as **Browse** (no accent rounded look).
 - If firmware is older than 44.01.016 and the robot is on Bluetooth, the button stays visible but greyed out. Clicking it writes to the log that firmware update needs a USB cable.
 - Updated mBlock file-picker icon.
-
----
-
-## What's new in 0.1.5
-
-- **Update** button under the robot picture: official CyberPi USB image **44.01.016** from mBlock plugin 1.1.46 (esptool, same as mLink). The button appears only when the board firmware is older than 016.
-- Boards already on 016 or newer are not flashed. Bluetooth cannot be used for firmware update.
-- You can choose not only `.py` but also an **mBlock** project (`.mblock`): the Python icon browses `.py`, the mBlock panda icon browses `.mblock`, **Browse** shows all supported extensions.
-
----
-
-## What's new in 0.1.4
-
-- The robot list no longer jumps: **USB stays at the top**, Bluetooth keeps the order in which robots were found.
-- Bluetooth rows show **signal strength** (bars and RSSI). The signal updates in place without reshuffling the list.
-- Shorter port labels, for example:
-  - `USB  COM6  44.01.011`
-  - `BLE  Makeblock_LE C3F1  ▂▄▆█ -52`
-- The connected robot is marked with `●`. A non-robot COM port is shown as `COM5  ·  other`.
 
 ---
 
