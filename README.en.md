@@ -70,7 +70,7 @@ Settings are stored in `%LOCALAPPDATA%\Python_Uploader\`.
 
 ## VS Code
 
-`mbot2.py`, `mbuild.py`, `cyberpi.py`, `pocket.py`, and `event.py` are method signatures. They match the official [mBot2 / CyberPi API](https://www.yuque.com/makeblock-help-center-en/mcode/cyberpi-api-mbuild)) in full and make the program easier to write in VS Code: the editor shows hints, autocomplete, and checks calls. On the computer these functions do nothing and do not affect the robot. The board already has the real firmware modules, so the signature files themselves must not be uploaded.
+`mbot2.py`, `mbuild.py`, `cyberpi.py`, `pocket.py`, and `event.py` are method signatures. They match the official [mBot2 / CyberPi API](https://www.yuque.com/makeblock-help-center-en/mcode/cyberpi-api-mbuild) in full and make the program easier to write in VS Code: the editor shows hints, autocomplete, and checks calls. On the computer these functions do nothing and do not affect the robot. The board already has the real firmware modules, so the signature files themselves must not be uploaded.
 
 <img width="808" height="364" alt="advice" src="https://github.com/user-attachments/assets/471640b7-d5ae-49a3-bbe2-68767372a4f7" />
 
